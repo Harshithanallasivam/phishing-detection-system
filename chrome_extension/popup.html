@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>PhishNet Detector</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      width: 300px;
+      padding: 10px;
+    }
+    .safe { color: green; }
+    .danger { color: red; }
+  </style>
+</head>
+<body>
+
+<h3>PhishNet URL Detector</h3>
+
+<p><b>Current URL:</b></p>
+<p id="url">Loading...</p>
+
+<hr>
+
+<p><b>Result:</b></p>
+<p id="result">Checking...</p>
+
+<p id="confidence"></p>
+<ul id="reasons"></ul>
+
+<script src="popup.js"></script>
+</body>
+</html>

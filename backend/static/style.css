@@ -1,0 +1,153 @@
+/* =========================
+   BASE STYLE (COMMON)
+========================= */
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.container {
+  max-width: 1050px;
+  margin: 40px auto;
+}
+
+input { width:75%; padding:10px; }
+
+button {
+  padding:10px 16px;
+  border:none;
+  border-radius:6px;
+  background:#0d6efd;
+  color:white;
+  font-weight:600;
+}
+
+/* Cards */
+.card {
+  border-radius:14px;
+  box-shadow:0 10px 24px rgba(0,0,0,.25);
+  padding:18px 20px !important;
+}
+
+/* Meter */
+.risk-wrapper { display:flex; justify-content:center; }
+
+.risk-meter { position:relative; width:140px; height:140px; }
+.risk-meter svg { width:100%; height:100%; transform:rotate(-90deg); }
+
+.circle-bg { fill:none; stroke:#334155; stroke-width:6; }
+.circle { fill:none; stroke-width:6; stroke-linecap:round; }
+
+.risk-label {
+  position:absolute;
+  top:50%; left:50%;
+  transform:translate(-50%, -50%);
+  font-size:26px;
+  font-weight:900;
+  color:#0f172a;
+}
+
+/* =========================
+   LIGHT THEME
+========================= */
+
+body.light-theme {
+  background:linear-gradient(145deg,#f3f4f6,#e5e7eb);
+  color:#111;
+}
+
+body.light-theme .card {
+  background:white;
+  border:1px solid #d1d5db;
+}
+
+body.light-theme .navbar {
+  background:#0d1628 !important;
+}
+
+body.light-theme input,
+body.light-theme textarea,
+body.light-theme select {
+  background:white;
+  color:#111;
+  border:1px solid #cbd5e1;
+}
+
+/* =========================
+   DARK THEME
+========================= */
+
+body.dark-theme {
+  background:radial-gradient(circle at top,#0b1220,#050a14);
+  color:#f3f4f6;
+}
+
+body.dark-theme .navbar {
+  background:linear-gradient(120deg,#0a1020,#111c33) !important;
+}
+
+body.dark-theme .card {
+  background:rgba(19,28,51,0.75);
+  border:1px solid rgba(255,255,255,0.12);
+  backdrop-filter:blur(8px);
+}
+
+body.dark-theme .reason-card {
+  background:rgba(15,22,41,0.85) !important;
+  border:1px solid #1f2942;
+}
+
+body.dark-theme input,
+body.dark-theme textarea,
+body.dark-theme select {
+  background:#0f172a;
+  color:#f9fafb;
+  border:1px solid #334155;
+}
+
+body.dark-theme input::placeholder,
+body.dark-theme textarea::placeholder {
+  color:#bfc5e8;
+}
+
+/* readable text */
+body.dark-theme h3,
+body.dark-theme h5,
+body.dark-theme label,
+body.dark-theme small,
+body.dark-theme p {
+  color:#e5e7eb !important;
+}
+
+/* table fixes */
+body.dark-theme .table-dark {
+  background:#0f172a !important;
+  color:#f1f5f9 !important;
+  border-color:#1f2a44;
+}
+/* ---------- DARK THEME TEXT VISIBILITY ---------- */
+
+body.dark-theme .card,
+body.dark-theme .card * {
+  color:#e9eefc !important;      /* bright readable text */
+}
+
+body.dark-theme .summary-title,
+body.dark-theme .why-title,
+body.dark-theme .analysis-title {
+  color:#ffffff !important;
+  border-bottom:1px solid #2f3b60;
+}
+
+body.dark-theme .badge {
+  color:white !important;
+}
+
+body.dark-theme li {
+  color:#dbe4ff !important;
+}
+
+body.dark-theme .alert-warning {
+  background:#2b2f13;
+  color:#faf7c4 !important;
+}

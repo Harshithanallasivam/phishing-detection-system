@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>{{ TEXT.title }}</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/static/style.css" rel="stylesheet">
+  
+
+</head>
+
+<body class="{{ 'dark-theme' if theme=='dark' else 'light-theme' }}">
+
+<nav class="navbar navbar-dark mb-3" style="background:#0d1628;">
+  <div class="container-fluid">
+    <span class="navbar-brand">🛡️ PhishNet</span>
+
+    <div>
+      <a href="/" class="btn btn-outline-info btn-sm me-2">🏠 {{ TEXT.get("home","Home") }}</a>
+      <a href="/history" class="btn btn-outline-warning btn-sm me-2">📜 {{ TEXT.history }}</a>
+      <a href="/settings" class="btn btn-outline-light btn-sm me-2">⚙️ {{ TEXT.settings }}</a>
+      <a href="/report" class="btn btn-outline-danger btn-sm">🚨 {{ TEXT.report }}</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container-fluid px-5">
+
+  <h3 class="mb-2">{{ TEXT.title }}</h3>
+
+  <form action="/scan" method="POST" class="d-flex mb-3">
+    <input type="text" class="form-control me-2" name="url" placeholder="{{ TEXT.paste }}" required>
+    <button class="btn btn-primary">
+      {{ "Scan" if language=="en" else "ஸ்கேன்" }}
+    </button>
+  </form>
+
+{% if result %}
+<div class="row result-grid">
+
+  <!-- SUMMARY -->
+  <div class="col-md-4 mb-3">
+    <div class="card p-3 reason-card d-flex flex-column h-100">
+
+      <h5 class="summary-title">
+        {{ TEXT.safe if result.label == "LEGITIMATE" else TEXT.phishing }}
+      </h5>
+
+      <p><strong>{{ TEXT.url if TEXT.get("url") else "URL" }}:</strong> {{ result.url }}</p>
+
+      <p>
+        <strong>{{ TEXT.risk_score }}:</strong> {{ result.confidence }}%
+        {% if result.confidence <= 30 %}
+          <span class="badge bg-success">Low Risk</span>
+        {% elif result.confidence <= 60 %}
+          <span class="badge bg-warning text-dark">Medium Risk</span>
+        {% else %}
+          <span class="badge bg-danger">High Risk</span>
+        {% endif %}
+      </p>
+
+      <p><strong>{{ TEXT.threat }}:</strong> {{ result.explainability.attack_type }}</p>
+
+      <div class="summary-hints mt-2">
+       <div>
+        ✔ {{
+          "Always verify the domain before logging in."
+          if language=="en"
+          else "உள்நுழைவதற்கு முன் டொமைன் சரியானதா என சரிபார்க்கவும்."
+         }}
+       </div>
+
+       <div>
+       ✔ {{
+        "Be suspicious of links received by SMS or email."
+         if language=="en"
+         else "SMS / Email மூலம் கிடைக்கும் இணைப்புகளை எச்சரிக்கையுடன் பார்க்கவும்."
+         }}
+         </div>
+      </div>
+
+      <div class="risk-wrapper mt-3">
+        <div class="risk-meter">
+          <svg viewBox="0 0 36 36">
+            <path class="circle-bg"
+              d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+            <path class="circle" id="riskCircle" stroke-dasharray="0,100"/>
+          </svg>
+          <div class="risk-label" id="riskValue">{{ result.confidence }}%</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- WHY -->
+  <div class="col-md-4 mb-3">
+    <div class="card p-3 reason-card d-flex flex-column h-100">
+
+
+      <h5 class="why-title">
+       {{
+        ("Why this looks safe" if language=="en" else "ஏன் இது பாதுகாப்பாக தெரிகிறது")
+        if result.label=="LEGITIMATE"
+        else ("Why this was flagged" if language=="en" else "ஏன் இது குறிக்கப்பட்டது")
+        }}
+      </h5>
+
+      <ul class="explain-list flex-grow-1">
+        {% for r in result.explainability.explanations %}
+          {{ r|safe }}
+        {% endfor %}
+      </ul>
+
+    </div>
+  </div>
+
+  <!-- DEEP ANALYSIS -->
+  <div class="col-md-4 mb-3">
+    <div class="card p-3 reason-card d-flex flex-column h-100">
+
+
+      <h5 class="analysis-title">🔎 {{ TEXT.get("deep_analysis","Deep Analysis") }}</h5>
+
+      <ul class="flex-grow-1">
+        {% for x in result.explainability.extra %}
+          <li>{{ x }}</li>
+        {% endfor %}
+      </ul>
+
+      <div class="alert alert-warning mt-2">
+        {{
+         ("Do NOT enter passwords or OTPs."
+         if result.label=="PHISHING"
+         else "Appears safe — still verify before entering credentials.")
+         if language=="en"
+         else
+                        ("கடவுச்சொல் அல்லது OTP ஐ உள்ளிட வேண்டாம்."
+         if result.label=="PHISHING"
+         else "பாதுகாப்பாகத் தெரிகிறது — இருப்பினும் உள்நுழைவதற்கு முன் சரிபார்க்கவும்.")
+         }}
+      </div>
+
+    </div>
+  </div>
+
+</div>
+{% endif %}
+
+  <div class="card p-3 reason-card d-flex flex-column h-100">
+
+    <h5>{{ TEXT.how_manual }}</h5>
+    <ul>
+      <li>
+       {{ "Never trust urgent reset messages."
+        if language=="en"
+        else "அவசரமாக கடவுச்சொல் மாற்று என்ற செய்திகளை நம்ப வேண்டாம்." }}
+      </li>
+
+      <li>
+       {{ "Check domain spelling and subdomains."
+        if language=="en"
+        else "டொமைன் எழுத்துப்பிழைகள் மற்றும் துணை-டொமைன்களை சரிபார்க்கவும்." }}
+      </li>
+
+      <li>
+       {{ "HTTPS alone does not guarantee safety."
+        if language=="en"
+        else "HTTPS மட்டும் இருந்தாலே பாதுகாப்பு உறுதி என பொருள் இல்லை." }}
+      </li>
+
+       <li>
+        {{ "Never share OTP, PIN, or banking details."
+         if language=="en"
+         else "OTP, PIN, வங்கி விவரங்களை ஒருபோதும் பகிர வேண்டாம்." }}
+       </li>
+    </ul>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  const score = {{ result.confidence|default(0) }};
+  const circle = document.getElementById("riskCircle");
+  const label = document.getElementById("riskValue");
+  if(!circle) return;
+
+  circle.style.strokeDasharray = score + ",100";
+
+  if(score <= 30) circle.style.stroke="#2ecc71";
+  else if(score <= 60) circle.style.stroke="#f1c40f";
+  else circle.style.stroke="#e74c3c";
+
+  let i = 0;
+  const t = setInterval(()=>{
+    label.innerText = i+"%";
+    if(i>=score) clearInterval(t);
+    i++;
+  },15);
+})();
+</script>
+
+</body>
+</html>
